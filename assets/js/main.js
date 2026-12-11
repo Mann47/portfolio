@@ -152,11 +152,10 @@ function setupTypedText() {
 // If assets/developer.png exists, use it in the hero + about; otherwise the
 // initials / emoji placeholders stay.
 function setupProfilePhoto() {
-    const PHOTO = 'assets/developer.png';
-
-    function makeImage() {
+    var developerImage = 'assets/developer.png';
+    function makeImage(src) {
         const img = document.createElement('img');
-        img.src = PHOTO;
+        img.src = src;
         img.alt = 'Manandeep Singh';
         return img;
     }
@@ -167,15 +166,15 @@ function setupProfilePhoto() {
         if (avatar && !avatar.querySelector('img')) {
             const initials = avatar.querySelector('.avatar-initials');
             if (initials) initials.style.display = 'none';
-            avatar.insertBefore(makeImage(), avatar.firstChild);
+            avatar.insertBefore(makeImage('assets/developer.png'), avatar.firstChild);
         }
         const aboutPhoto = document.getElementById('aboutPhoto');
         if (aboutPhoto) {
             aboutPhoto.innerHTML = '';
-            aboutPhoto.appendChild(makeImage());
+            aboutPhoto.appendChild(makeImage('assets/developer2.png'));
         }
     };
-    probe.src = PHOTO;
+    probe.src = developerImage;
 }
 
 
